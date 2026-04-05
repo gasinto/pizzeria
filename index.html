@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Pizzería Napoli - Las mejores pizzas artesanales de Argentina. Pedí online y te la llevamos o retirás en el local.">
+    <title>Pizzería Napoli | Pizzas Artesanales Premium</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@400;500;600;700&family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- ============ HEADER ============ -->
+    <header class="encabezado">
+        <nav class="contenedor-nav">
+            <a href="#" class="logo">
+                <span class="logo-italiano">Pizzería</span>
+                <span class="logo-nombre">Napoli</span>
+            </a>
+            <ul class="menu-navegacion">
+                <li><a href="#menu">Menú</a></li>
+                <li><a href="#pedidos">Cómo Pedir</a></li>
+                <li><a href="#testimonios">Opiniones</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+            <button class="btn-carrito" id="btnCarrito">
+                <svg viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96 0 1.1.9 2 2 2h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63h7.45c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/>
+                </svg>
+                <span class="carrito-contador" id="carritoContador">0</span>
+            </button>
+            <button class="menu-movil" aria-label="Menú" id="menuMovil">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+        </nav>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+        <div class="hero-contenido">
+            <span class="hero-etiqueta">🇮🇹 Tradición Italiana desde 1985</span>
+            <h1 class="hero-titulo">La pizza más <span class="texto-acento">auténtica</span> de Argentina</h1>
+            <p class="hero-subtitulo">
+                Masa madre fermentada 48 horas, ingredientes frescos y el horno de leña que le da ese sabor irrepetible. 
+                <strong>Cada pizza es una obra de arte.</strong>
+            </p>
+            <div class="hero-cta">
+                <a href="#menu" class="btn-principal">
+                    Ver Menú y Pedir
+                </a>
+                <a href="https://wa.me/5491112345678?text=Hola!%20Quiero%20hacer%20un%20pedido" class="btn-whatsapp" target="_blank">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+                    </svg>
+                    Pedir por WhatsApp
+                </a>
+            </div>
+        </div>
+        <div class="hero-imagen">
+            <img src="assets/hero-pizza.jpg" alt="Pizza artesanal recién horneada" class="hero-img">
+            <div class="hero-badge">
+                <span class="badge-numero">4.9</span>
+                <span class="badge-texto">★ Más de 2.000 opiniones</span>
+            </div>
+        </div>
+        <div class="hero-decoracion"></div>
+    </section>
+
+    <!-- ============ MENÚ ============ -->
+    <section class="menu" id="menu">
+        <div class="contenedor">
+            <span class="seccion-etiqueta">Nuestro Menú</span>
+            <h2 class="seccion-titulo">Pizzas que te van a <span class="texto-acento">volver loco</span></h2>
+            <p class="seccion-descripcion">
+                Todas nuestras pizzas incluyen mozzarella de búfala, tomate San Marzano y hierbas frescas. 
+                Tamaño familiar (8 porciones).
+            </p>
+
+            <!-- Categorías -->
+            <div class="menu-categorias">
+                <button class="categoria-btn activa" data-categoria="clasicas">🧀 Clásicas</button>
+                <button class="categoria-btn" data-categoria="especiales">⭐ Especiales</button>
+                <button class="categoria-btn" data-categoria="bebidas">🥤 Bebidas</button>
+                <button class="categoria-btn" data-categoria="extras">🍕 Extras</button>
+            </div>
+
+            <!-- Pizzas Clásicas -->
+            <div class="menu-grid active" id="clasicas">
+                <article class="menu-item" data-nombre="Margherita" data-precio="4800">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-margherita.jpg" alt="Pizza Margherita">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Margherita</h3>
+                        <p class="menu-item-desc">Tomate, mozzarella, albahaca fresca y aceite de oliva extra virgen.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$4.800</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Pepperoni" data-precio="5200">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-pepperoni.jpg" alt="Pizza Pepperoni">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Pepperoni</h3>
+                        <p class="menu-item-desc">Pepperoni artesanal, mozzarella y orégano.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$5.200</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Napolitana" data-precio="5500">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-napolitana.jpg" alt="Pizza Napolitana">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Napolitana</h3>
+                        <p class="menu-item-desc">Tomate fresco, ajo, mozzarella y anchoas. Receta original.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$5.500</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Fugazzetta" data-precio="5000">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-especial.jpg" alt="Pizza Fugazzetta">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Fugazzetta</h3>
+                        <p class="menu-item-desc">Cebolla caramelizada, mozzarella y un toque de perejil.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$5.000</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Pizzas Especiales -->
+            <div class="menu-grid" id="especiales">
+                <article class="menu-item" data-nombre="Quattro Formaggi" data-precio="6200">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-especial.jpg" alt="Pizza Quattro Formaggi">
+                        <span class="menu-item-badge">Popular</span>
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Quattro Formaggi</h3>
+                        <p class="menu-item-desc">Mozzarella, gorgonzola, parmesano y provolone.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$6.200</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Hawaiana Premium" data-precio="5800">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-hawaiana.jpg" alt="Pizza Hawaiana">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Hawaiana Premium</h3>
+                        <p class="menu-item-desc">Jamón serrano, ananá fresco y cerezas al marrasquino.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$5.800</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Calabresa" data-precio="5600">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-pepperoni.jpg" alt="Pizza Calabresa">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Calabresa</h3>
+                        <p class="menu-item-desc">Longaniza calabresa, cebolla y morrón asado.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$5.600</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Vegetales del Mercado" data-precio="5400">
+                    <div class="menu-item-imagen">
+                        <img src="assets/pizza-vegetal.jpg" alt="Pizza Vegetales">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Vegetales del Mercado</h3>
+                        <p class="menu-item-desc">Zucchini, berenjena, pimientos y aceitunas negras.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$5.400</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Bebidas -->
+            <div class="menu-grid" id="bebidas">
+                <article class="menu-item" data-nombre="Gaseosa 1.5L" data-precio="1800">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1625772299848-391b6a87d7b3?w=400&q=80" alt="Gaseosa">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Gaseosa 1.5L</h3>
+                        <p class="menu-item-desc">Coca-Cola, Sprite o Fanta. Elegí tu favorita.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$1.800</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Jarra de Limonada" data-precio="2200">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1621263764928-df1444c5e859?w=400&q=80" alt="Limonada">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Jarra de Limonada</h3>
+                        <p class="menu-item-desc">Limón fresco, menta y un toque de jengibre.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$2.200</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Cerveza Artesanal 500ml" data-precio="2500">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1535958636474-b021ee887b13?w=400&q=80" alt="Cerveza">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Cerveza Artesanal 500ml</h3>
+                        <p class="menu-item-desc">IPA, Ruby o Honey. Producción artesanal local.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$2.500</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Agua Mineral 500ml" data-precio="800">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1548839140-29a749e1cf4d?w=400&q=80" alt="Agua">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Agua Mineral 500ml</h3>
+                        <p class="menu-item-desc">Con gas o sin gas. Origen de manantial.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$800</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Extras -->
+            <div class="menu-grid" id="extras">
+                <article class="menu-item" data-nombre="Puntines de Queso" data-precio="1500">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1484723091739-30a097e8f929?w=400&q=80" alt="Puntines">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Puntines de Queso</h3>
+                        <p class="menu-item-desc">6 unidades de masa frita con mozzarella fundida.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$1.500</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Ensalada Caesar" data-precio="2000">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1550304943-4f24f54ddde9?w=400&q=80" alt="Ensalada">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Ensalada Caesar</h3>
+                        <p class="menu-item-desc">Lechuga romana, crutones, parmesano y aderezo.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$2.000</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Helado Artesanal 2 bochas" data-precio="1800">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1497034825429-c343d7c6a68f?w=400&q=80" alt="Helado">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Helado Artesanal 2 bochas</h3>
+                        <p class="menu-item-desc">Dulce de leche, chocolate o frutilla. Elegí 2.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$1.800</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="menu-item" data-nombre="Dip de Ajo" data-precio="600">
+                    <div class="menu-item-imagen">
+                        <img src="https://images.unsplash.com/photo-1585937421612-70a008356fbe?w=400&q=80" alt="Dip de ajo">
+                    </div>
+                    <div class="menu-item-info">
+                        <h3>Dip de Ajo</h3>
+                        <p class="menu-item-desc">Salsa blanca con ajo y hierbas italianas.</p>
+                        <div class="menu-item-precio-cantidad">
+                            <span class="menu-item-precio">$600</span>
+                            <div class="menu-item-acciones">
+                                <button class="btn-cantidad menos">−</button>
+                                <span class="cantidad">0</span>
+                                <button class="btn-cantidad mas">+</button>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CÓMO PEDIR ============ -->
+    <section class="como-pedir" id="pedidos">
+        <div class="contenedor">
+            <span class="seccion-etiqueta">Hacé tu pedido</span>
+            <h2 class="seccion-titulo">Es <span class="texto-acento">más fácil</span> de lo que pensás</h2>
+            <div class="pasos-grid">
+                <div class="paso-card">
+                    <div class="paso-numero">1</div>
+                    <h3>Elegí del menú</h3>
+                    <p>Seleccioná las pizzas y productos que quieras. Agregalos al carrito con el botón +.</p>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-numero">2</div>
+                    <h3>Completá tus datos</h3>
+                    <p>Ingresá tu nombre, dirección y teléfono para la entrega.</p>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-numero">3</div>
+                    <h3>Enviá por WhatsApp</h3>
+                    <p>Generamos el mensaje automáticamente. Solo tocás enviar y listo.</p>
+                </div>
+                <div class="paso-card">
+                    <div class="paso-numero">4</div>
+                    <h3>Disfrutá en casa</h3>
+                    <p>Te llegamos en 30-45 minutos o retirás por el local. ¡Buen provecho!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ TESTIMONIOS ============ -->
+    <section class="testimonios" id="testimonios">
+        <div class="contenedor">
+            <span class="seccion-etiqueta">Lo que dicen</span>
+            <h2 class="seccion-titulo">Nuestros clientes <span class="texto-acento">no paran de volver</span></h2>
+            <div class="testimonios-grid">
+                <article class="testimonio-card">
+                    <div class="testimonio-estrellas">★★★★★</div>
+                    <blockquote class="testimonio-texto">
+                        "La mejor pizza que probé en Buenos Aires. La masa es finita y crocante, el sabor es increíble. 
+                        <strong>Ya es nuestra pizza de los viernes.</strong>"
+                    </blockquote>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">A</div>
+                        <div>
+                            <strong>Ana García</strong>
+                            <span>Recoleta, CABA</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonio-card">
+                    <div class="testimonio-estrellas">★★★★★</div>
+                    <blockquote class="testimonio-texto">
+                        "Pedí la Quattro Formaggi y fue una locura. <strong>El queso estaba derretido perfecto</strong>. 
+                        La entrega llegó en 35 minutos. 10/10."
+                    </blockquote>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">M</div>
+                        <div>
+                            <strong>Marcos López</strong>
+                            <span>Palermo, CABA</span>
+                        </div>
+                    </div>
+                </article>
+                <article class="testimonio-card">
+                    <div class="testimonio-estrellas">★★★★★</div>
+                    <blockquote class="testimonio-texto">
+                        "Soy italiano y soy exigente con la pizza. Esta me recordó a las de Nápoles. 
+                        <strong>Increíble relación precio-calidad.</strong>"
+                    </blockquote>
+                    <div class="testimonio-autor">
+                        <div class="testimonio-avatar">G</div>
+                        <div>
+                            <strong>Giuseppe R.</strong>
+                            <span>Belgrano, CABA</span>
+                        </div>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ CTA FINAL ============ -->
+    <section class="cta-final">
+        <div class="contenedor">
+            <div class="cta-contenido">
+                <span class="cta-etiqueta">🍕 Ofertas del día</span>
+                <h2 class="cta-titulo">Martes y Jueves: 2x1 en Pizzas Clásicas</h2>
+                <p class="cta-descripcion">
+                    ¡Aprovechá! Todos los martes y jueves llevate 2 pizzas clásicas al precio de 1. 
+                    <strong>Solo por WhatsApp y con entrega gratis en CABA.</strong>
+                </p>
+                <a href="#menu" class="btn-principal btn-principal--grande">
+                    Armá tu pedido ahora
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ FOOTER ============ -->
+    <footer class="footer" id="contacto">
+        <div class="contenedor">
+            <div class="footer-grid">
+                <div class="footer-marca">
+                    <a href="#" class="logo">
+                        <span class="logo-italiano">Pizzería</span>
+                        <span class="logo-nombre">Napoli</span>
+                    </a>
+                    <p>Tradición italiana desde 1985. Las mejores pizzas artesanales con ingredientes frescos y horno de leña.</p>
+                    <div class="footer-horarios">
+                        <h4>Horarios</h4>
+                        <p>Lunes a Jueves: 19:00 - 23:00</p>
+                        <p>Viernes a Domingo: 12:00 - 15:00 | 19:00 - 00:00</p>
+                    </div>
+                </div>
+                <div class="footer-contacto">
+                    <h4>Contacto</h4>
+                    <ul>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                            </svg>
+                            +54 9 11 1234-5678
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/>
+                            </svg>
+                            Av. Corrientes 1234, Microcentro, CABA
+                        </li>
+                        <li>
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/>
+                            </svg>
+                            hola@pizzerianapoli.com.ar
+                        </li>
+                    </ul>
+                </div>
+                <div class="footer-redes">
+                    <h4>Seguinos</h4>
+                    <div class="redes-iconos">
+                        <a href="#" aria-label="Instagram" class="red-social">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+                            </svg>
+                        </a>
+                        <a href="#" aria-label="TikTok" class="red-social">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-copy">
+                <p>© 2026 Pizzería Napoli. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ============ MODAL CARRITO ============ -->
+    <div class="carrito-modal" id="carritoModal">
+        <div class="carrito-contenido">
+            <div class="carrito-header">
+                <h3>Tu Pedido</h3>
+                <button class="carrito-cerrar" id="cerrarCarrito">×</button>
+            </div>
+            <div class="carrito-items" id="carritoItems">
+                <p class="carrito-vacio">Tu pedido está vacío. ¡Agregá algo rico!</p>
+            </div>
+            <div class="carrito-resumen">
+                <div class="carrito-total">
+                    <span>Total:</span>
+                    <span id="carritoTotal">$0</span>
+                </div>
+                <div class="carrito-datos">
+                    <input type="text" id="clienteNombre" placeholder="Tu nombre" required>
+                    <input type="tel" id="clienteTelefono" placeholder="Tu teléfono" required>
+                    <textarea id="clienteDireccion" placeholder="Dirección de entrega (barrio, calle, número, piso/departamento)" rows="2"></textarea>
+                    <select id="metodoEntrega">
+                        <option value="delivery">Delivery (+$500 zona CABA)</option>
+                        <option value="retiro">Retiro por el local (Gratis)</option>
+                    </select>
+                </div>
+                <button class="btn-enviar-pedido" id="btnEnviarPedido">
+                    <svg viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347z"/>
+                    </svg>
+                    Enviar pedido por WhatsApp
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ FLOATING WHATSAPP ============ -->
+    <a href="https://wa.me/5491112345678?text=Hola!%20Quiero%20hacer%20un%20pedido" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+        <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/>
+        </svg>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>
